@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dog AI Finder</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #eef;
+        }
+
+        h1 {
+            background: black;
+            color: white;
+            padding: 15px;
+        }
+
+        input {
+            padding: 10px;
+            width: 260px;
+        }
+
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            display: inline-block;
+            border-radius: 10px;
+            width: 320px;
+        }
+
+        img {
+            width: 220px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🐶 Dog Knowledge Website</h1>
+
+    <input type="text" id="dogInput" placeholder="Enter dog name">
+    <button onclick="searchDog()">Search</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        let dogs = [
+            "labrador", "pug", "husky", "beagle", "bulldog", "rottweiler", "doberman", "golden retriever",
+            "german shepherd", "shih tzu", "chihuahua", "pomeranian", "boxer", "dachshund", "great dane",
+            "dalmatian", "pitbull", "akita", "border collie", "cocker spaniel", "mastiff", "saint bernard",
+            "newfoundland", "greyhound", "whippet", "basset hound", "malamute", "shiba inu", "samoyed",
+            "bloodhound", "australian shepherd", "bernese mountain dog", "bichon frise", "chow chow",
+            "english setter", "irish setter", "jack russell", "keeshond", "leonberger", "lhasa apso",
+            "miniature schnauzer", "papillon", "pekingese", "poodle", "pug", "saluki", "vizsla",
+            "weimaraner", "yorkshire terrier", "afghan hound"
+        ];
+
+        function searchDog() {
+            let input = document.getElementById("dogInput").value.toLowerCase();
+            let result = document.getElementById("result");
+
+            let found = dogs.find(d => input.includes(d) || d.includes(input));
+
+            if (found) {
+
+                let info = `
+        ${found} is a well-known dog breed. It is known for its unique personality and characteristics. 
+        This breed can be a great companion depending on its training and environment. 
+        Some dogs are friendly while others are better for guarding.
+
+        Lifespan: Usually 8-15 years depending on breed.
+        Food: Dog food, meat, vegetables, and proper nutrition.
+        Behaviour: Can be friendly, loyal, energetic or protective.
+        Type: Family dog or Guard dog depending on breed.
+        `;
+
+                result.innerHTML = `
+        <div class="card">
+        <h2>${found.toUpperCase()}</h2>
+        <img src="https://dog.ceo/api/breed/${found.replace(" ", "")}/images/random" 
+             onerror="this.src='https://images.dog.ceo/breeds/husky/n02110185_1469.jpg'">
+        <p>${info}</p>
+        </div>`;
+            }
+            else {
+                result.innerHTML = "<h3>❌ Dog not found</h3>";
+            }
+        }
+
+    </script>
+<script>
+    async function searchDog() {
+        let input = document.getElementById("dogInput").value.toLowerCase();
+        let result = document.getElementById("result");
+
+        let dogs = [
+            "labrador", "pug", "husky", "beagle", "bulldog", "rottweiler", "doberman",
+            "golden retriever", "german shepherd", "shih tzu", "chihuahua", "pomeranian"
+        ];
+
+        let found = dogs.find(d => input.includes(d) || d.includes(input));
+
+        if (found) {
+
+            // API format fix (space remove)
+            let apiName = found.replace(" ", "");
+
+            try {
+                let response = await fetch(`https://dog.ceo/api/breed/${apiName}/images/random`);
+                let data = await response.json();
+
+                let img = data.status === "success" ? data.message
+                    : "https://images.dog.ceo/breeds/husky/n02110185_1469.jpg";
+
+                result.innerHTML = `
+            <div class="card">
+            <h2>${found.toUpperCase()}</h2>
+            <img src="${img}">
+            <p>${found} is a popular dog breed. It can be friendly, loyal or protective depending on training.</p>
+            </div>`;
+
+            } catch {
+                result.innerHTML = "<h3>⚠️ Error loading image</h3>";
+            }
+
+        } else {
+            result.innerHTML = "<h3>❌ Dog not found</h3>";
+        }
+    }
+</script>
+<p>Search any dog breed and learn about it 🐶</p>
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        padding: 20px;
+        font-size: 30px;
+    }
+
+    input {
+        padding: 12px;
+        width: 260px;
+        border-radius: 25px;
+        border: none;
+        outline: none;
+    }
+
+    button {
+        padding: 12px 20px;
+        border-radius: 25px;
+        border: none;
+        background: #ff9800;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e68900;
+        transform: scale(1.1);
+    }
+
+    .card {
+        background: white;
+        color: black;
+        padding: 20px;
+        margin-top: 30px;
+        display: inline-block;
+        border-radius: 15px;
+        width: 320px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+    }
+
+    img {
+        width: 220px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+</style>
+</body>
+
+</html>
